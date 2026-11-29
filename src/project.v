@@ -2,7 +2,6 @@
  * ============================================================================
  * Proyecto: Filtro FIR Insesgado (UFIR) para Modelos TIE de Relojes
  * Top Module: tt_um_ufir_filter (Tiny Tapeout Wrapper)
- * Licencia: Apache-2.0
  * ============================================================================
  */
 
