@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        """UFIR Filter for Clock TIE Models"      # Project title
+  title:        "UFIR Filter for Clock TIE Models"      # Project title
   author:       "hugo"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Hardware implementation of a polynomial Unbiased FIR (UFIR) filter for real-time clock time-interval error (TIE) state estimation"      # One line description of what your project does
