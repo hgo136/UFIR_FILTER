@@ -4,7 +4,6 @@
  * Top Module: tt_um_ufir_filter (Tiny Tapeout Wrapper)
  * ============================================================================
  */
-
 `default_nettype none
 
 module tt_um_ufir_filter (
