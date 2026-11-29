@@ -1,14 +1,16 @@
 # Tiny Tapeout project information
 project:
   title:        "UFIR Filter for Clock TIE Models"      # Project title
-  author:       "Hugo"      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Hardware implementation of a polynomial Unbiased FIR (UFIR) filter for real-time clock time-interval error (TIE) state estimation"      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:    10000000       # Clock frequency in Hz (or 0 if not applicable)
+  author:       "Tu nombre"                              # Your name
+  discord:      ""                                       # Your discord username (optional)
+  description:  "Filtro FIR insesgado (UFIR, N=60) para modelos TIE de relojes"  # One line description
+  language:     "Verilog"                                # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000                                 # Clock frequency in Hz (10 MHz)
 
-  # How many tiles your design occupies? A single tile is about 340x160 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+  # How many tiles your design occupies? Valid values: 1x1, 1x2, 2x2, 3x2, 4x2 or 8x2
+  # El diseño guarda 60x11 bits en flip-flops: NO cabe en 1x1. Empieza con 2x2 y
+  # sube a 3x2 / 4x2 si el job gds falla por utilización o ruteo.
+  tiles: "2x2"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_ufir_filter"
@@ -19,38 +21,37 @@ project:
   source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+# The pinout of your project. Leave unused pins blank. DO NOT delete or rename pins!
 pinout:
   # Inputs
- ui[0]: "tie_in[0]" 
- ui[1]: "tie_in[1]" 
- ui[2]: "tie_in[2]"
- ui[3]: "tie_in[3]"
- ui[4]: "tie_in[4]" 
- ui[5]: "tie_in[5]"
- ui[6]: "tie_in[6]"
- ui[7]: "tie_in[7]"
+  ui[0]: "TIE_IN0"
+  ui[1]: "TIE_IN1"
+  ui[2]: "TIE_IN2"
+  ui[3]: "TIE_IN3"
+  ui[4]: "TIE_IN4"
+  ui[5]: "TIE_IN5"
+  ui[6]: "TIE_IN6"
+  ui[7]: "TIE_IN7"
 
   # Outputs
- uo[0]: "filter_out[4]" 
- uo[1]: "filter_out[5]" 
- uo[2]: "filter_out[6]" 
- uo[3]: "filter_out[7]" 
- uo[4]: "filter_out[8]" 
- uo[5]: "filter_out[9]" 
- uo[6]: "filter_out[10]" 
- uo[7]: "filter_out[11]"
+  uo[0]: "OUT4"
+  uo[1]: "OUT5"
+  uo[2]: "OUT6"
+  uo[3]: "OUT7"
+  uo[4]: "OUT8"
+  uo[5]: "OUT9"
+  uo[6]: "OUT10"
+  uo[7]: "OUT11"
 
   # Bidirectional pins
-uio[0]: "tie_in[8]"
-uio[1]: "tie_in[9]"
-uio[2]: "tie_in[10]"
-uio[3]: "sample_valid"
-uio[4]: "filter_out[2]"
-uio[5]: "filter_out[3]"
-uio[6]: "out_valid"
-uio[7]: "busy"
+  uio[0]: "TIE_IN8"
+  uio[1]: "TIE_IN9"
+  uio[2]: "TIE_IN10"
+  uio[3]: "SAMPLE_VALID"
+  uio[4]: "OUT2"
+  uio[5]: "OUT3"
+  uio[6]: "OUT_VALID"
+  uio[7]: "BUSY"
 
 # Do not change!
 yaml_version: 6
