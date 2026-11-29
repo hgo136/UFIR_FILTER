@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # Pruebas cocotb para tt_um_ufir_filter (UFIR, N=60, entrada 11 bits, salida 12 bits)
-
 import random
 
 import cocotb
