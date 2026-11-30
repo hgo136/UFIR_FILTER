@@ -3,13 +3,12 @@ project:
   title:        "UFIR Filter for Clock TIE Models"      # Project title
   author:       "Tu nombre"                              # Your name
   discord:      ""                                       # Your discord username (optional)
-  description:  "Filtro FIR insesgado (UFIR, N=60) para modelos TIE de relojes"  # One line description
+  description:  "Filtro FIR insesgado (UFIR, N=16) para modelos TIE de relojes"  # One line description
   language:     "Verilog"                                # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     10000000                                 # Clock frequency in Hz (10 MHz)
 
   # How many tiles your design occupies? Valid values: 1x1, 1x2, 2x2, 3x2, 4x2 or 8x2
-  # El diseño guarda 60x11 bits en flip-flops: NO cabe en 1x1. Empieza con 2x2 y
-  # sube a 3x2 / 4x2 si el job gds falla por utilización o ruteo.
+  # Version compacta (N=16, MAC bit-serial): objetivo 1x1.
   tiles: "1x1"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
