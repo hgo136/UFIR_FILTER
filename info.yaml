@@ -10,7 +10,7 @@ project:
   # How many tiles your design occupies? Valid values: 1x1, 1x2, 2x2, 3x2, 4x2 or 8x2
   # El diseño guarda 60x11 bits en flip-flops: NO cabe en 1x1. Empieza con 2x2 y
   # sube a 3x2 / 4x2 si el job gds falla por utilización o ruteo.
-  tiles: "2x2"
+  tiles: "1x1"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_ufir_filter"
