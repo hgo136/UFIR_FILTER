@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "UFIR Filter for Clock TIE Models"      # Project title
-  author:       "Tu nombre"                              # Your name
+  author:       "Hugo, Ruiz Hernández, Carlos Mauricio Lastre Dominguez, TECNM-ITO TEAM"                              # Your name
   discord:      ""                                       # Your discord username (optional)
   description:  "Filtro FIR insesgado (UFIR, N=16) para modelos TIE de relojes"  # One line description
   language:     "Verilog"                                # other examples include SystemVerilog, Amaranth, VHDL, etc
