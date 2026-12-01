@@ -3,7 +3,7 @@
  * Proyecto: Filtro FIR Insesgado (UFIR) para Modelos TIE de Relojes
  * Top Module: tt_um_ufir_filter (Tiny Tapeout Wrapper)
  * Version compacta para 1 tile (N=16, MAC bit-serial)
-
+ * Licencia: Apache-2.0
  * ============================================================================
  */
 
@@ -150,12 +150,15 @@ module ufir_filter #(
     wire cur_bit   = head[plane];
     wire msb_plane = (plane == IN_WIDTH-1);
 
-    wire signed [ACC_W-1:0] coeff_ext = coeff;
+    wire signed [ACC_W-1:0] coeff_ext = {{(ACC_W-COEFF_WIDTH){coeff[COEFF_WIDTH-1]}}, coeff};
     wire signed [ACC_W-1:0] term      = cur_bit ? coeff_ext : {ACC_W{1'b0}};
     // Resta en el plano MSB: x ^ 1...1 + 1 = -x
     wire signed [ACC_W-1:0] term_x    = term ^ {ACC_W{msb_plane}};
     wire signed [ACC_W-1:0] acc_base  = (count == 5'd0) ? (acc <<< 1) : acc;
     wire signed [ACC_W-1:0] acc_next  = acc_base + term_x + {{(ACC_W-1){1'b0}}, msb_plane};
+
+    // Redondeo: (acc + 0.5) >> 12; se conservan los OUT_WIDTH bits bajos
+    wire signed [ACC_W-1:0] acc_round = (acc + 26'sd2048) >>> 12;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -215,7 +218,7 @@ module ufir_filter #(
                 end
 
                 S_DONE: begin
-                    filter_out <= (acc + 26'sd2048) >>> 12;
+                    filter_out <= acc_round[OUT_WIDTH-1:0];
                     out_valid  <= 1'b1;
                     busy       <= 1'b0;
                     state      <= S_IDLE;
